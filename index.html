@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>আমাইরা টেলিকম – প্রিন্ট ফরম</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f0f2f5;--card:#fff;--tx:#1a1d21;--mu:#6b7280;--ac:#0d8a55;--ac2:#fff;--bd:#e5e7eb;--bd2:#d1d5db;--soft:#f8fafc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1215;--card:#1a1f24;--tx:#eef1f4;--mu:#9aa3ad;--ac:#2fb87a;--ac2:#06150e;--bd:#2a323a;--bd2:#3a4450;--soft:#151a1f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1215;--card:#1a1f24;--tx:#eef1f4;--mu:#9aa3ad;--ac:#2fb87a;--ac2:#06150e;--bd:#2a323a;--bd2:#3a4450;--soft:#151a1f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.ui{max-width:760px;margin:0 auto;padding:14px 14px 20px}
+.hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:4px 0 12px}
+.hdr-left{min-width:0}
+.hdr-right{text-align:right;flex-shrink:0;font-size:12px;line-height:1.45;color:var(--mu);padding-top:2px}
+.hdr-right b{display:block;color:var(--tx);font-size:13px;font-weight:700}
+h1{font-size:20px;margin:0;font-weight:700}
+.tabs{display:flex;gap:4px;margin-bottom:14px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:4px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.tabs button{flex:1;padding:11px 6px;border:0;background:transparent;color:var(--mu);border-radius:10px;font:inherit;font-weight:600;font-size:13px;line-height:1.25;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.tabs button.on{background:var(--ac);color:var(--ac2);box-shadow:0 2px 8px rgba(13,138,85,.28)}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.box>b,.box>.sec-title{display:block;font-size:15px;font-weight:700;margin-bottom:10px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1;min-width:140px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:5px;font-weight:500}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;z-index:-1}
+select,input[type=number]{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--soft);color:var(--tx);font:inherit;font-size:14px;transition:border-color .15s}
+select:focus,input[type=number]:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(13,138,85,.15)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+button.b{padding:9px 14px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);border-radius:10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+button.b:hover{background:var(--bd);border-color:var(--bd2)}
+button.p{width:100%;padding:14px;border:0;background:var(--ac);color:var(--ac2);border-radius:12px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(13,138,85,.25)}
+button.p:hover{filter:brightness(1.05)}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--tx);font-size:14px}
+.hint{font-size:12px;color:var(--mu);margin:6px 0 0;line-height:1.5}
+.upload-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 14px;border:2px dashed var(--bd2);border-radius:14px;background:var(--soft);cursor:pointer;text-align:center;transition:border-color .15s,background .15s;min-height:88px;position:relative}
+.upload-zone:hover,.upload-zone:focus-within{border-color:var(--ac);background:rgba(13,138,85,.04)}
+.upload-zone .uz-icon{font-size:26px;line-height:1;opacity:.9}
+.upload-zone .uz-text{font-size:13px;font-weight:600;color:var(--tx)}
+.upload-zone .uz-sub{font-size:11px;color:var(--mu)}
+.upload-zone input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}
+.btn-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btn-row .b{flex:1;min-width:90px;text-align:center}
+.bg-swatches{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px;align-items:center}
+.bg-sw{width:40px;height:40px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.12);transition:transform .12s,box-shadow .12s;position:relative;flex-shrink:0;background:transparent}
+.bg-sw:hover{transform:scale(1.08)}
+.bg-sw.on{box-shadow:0 0 0 3px var(--ac);border-color:rgba(255,255,255,.5)}
+.bg-sw .bg-orig{display:block;width:100%;height:100%;border-radius:50%;background:conic-gradient(#e5e7eb 0 25%,#fff 0 50%,#e5e7eb 0 75%,#fff 0);background-size:50% 50%}
+.bg-custom{display:flex;align-items:center;justify-content:center;background:var(--soft);border:2px dashed var(--bd2)!important;box-shadow:none;font-size:18px;font-weight:700;color:var(--mu);overflow:hidden}
+.bg-custom input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;border:0;padding:0}
+.bg-custom span{pointer-events:none}
+#wrap{margin:0 auto;overflow:hidden}
+#sheet{width:210mm;height:297mm;background:#fff;color:#000;position:relative;transform-origin:top left;box-shadow:0 1px 8px rgba(0,0,0,.3);overflow:hidden}
+.ph{border:1px dashed #999;color:#888;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center}
+.cd{display:block;object-fit:contain;background:#fff}
+.pp{overflow:hidden;background:#fff;position:relative}
+.pp img{width:100%;height:100%;object-fit:cover;display:block}
+.pp .safe{position:absolute;left:12%;right:12%;top:8%;height:62%;border:1.5px dashed rgba(47,184,122,.85);border-radius:50% 50% 45% 45%;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.4);opacity:.9}
+.pp .safe::after{content:"মুখ এখানে";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:9px;color:rgba(47,184,122,.95);background:rgba(255,255,255,.75);padding:1px 4px;border-radius:3px;white-space:nowrap;font-weight:600}
+#sheet.warn-border{outline:3px solid #e0613a;outline-offset:-3px}
+#sheet .overflow-badge{position:absolute;top:6px;right:6px;background:#e0613a;color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;z-index:5;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+@media print{.pp .safe,#sheet.warn-border,#sheet .overflow-badge{display:none!important}}
+#cs{position:relative;touch-action:none;flex:none;overflow:hidden;border-radius:6px}
+#cb{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.55);touch-action:none;cursor:move}
+#cb i{position:absolute;width:32px;height:32px;border:4px solid #2fb87a;background:rgba(47,184,122,.25)}
+#cb i[data-h=tl]{left:0;top:0;border-right:0;border-bottom:0}
+#cb i[data-h=tr]{right:0;top:0;border-left:0;border-bottom:0}
+#cb i[data-h=bl]{left:0;bottom:0;border-right:0;border-top:0}
+#cb i[data-h=br]{right:0;bottom:0;border-left:0;border-top:0}
+#cm .row2{display:flex;gap:8px;width:100%;max-width:760px;align-items:center;flex-wrap:wrap}
+@media print{#cm{display:none!important}}
+@page{size:A4;margin:0}
+@media print{
+ html,body{background:#fff!important;padding:0!important}
+ .ui{display:none!important}
+ #wrap{height:297mm!important;width:210mm!important;overflow:visible!important}
+ #sheet{transform:none!important;box-shadow:none!important}
+ .noprint{display:none!important}
+}
+h1{font-size:21px;letter-spacing:.2px}
+h1::after{content:"ছবি কেটে, ঠিক করে সরাসরি প্রিন্ট";display:block;font-size:12px;font-weight:400;color:var(--mu);margin-top:3px}
+#sheet{border-radius:2px}
+#cb{border-radius:2px}
+:root{--ws:#dde1e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ws:#0d1013}}
+:root[data-theme="dark"]{--ws:#0d1013}
+@media (min-width:900px){
+ :root{padding:0}
+ html,body{height:100%}
+ body{display:grid;grid-template-columns:392px 1fr;height:100vh;overflow:hidden;background:var(--ws)}
+ .ui{grid-column:1;grid-row:1;max-width:none;margin:0;height:100vh;overflow-y:auto;background:var(--bg);border-right:1px solid var(--bd);padding:16px 16px 12px}
+ .tabs{position:sticky;top:0;z-index:5}
+ .ui button.p{position:sticky;bottom:8px;z-index:5}
+ #wrap{grid-column:2;grid-row:1;place-self:center;margin:0!important}
+ #sheet{box-shadow:0 8px 32px rgba(0,0,0,.4)}
+ #cm{grid-template-columns:1fr 340px;grid-auto-rows:min-content;align-content:start;align-items:start;column-gap:20px;padding:14px 22px!important}
+ #cm>#ct{grid-column:1/-1;text-align:left!important}
+ #cm>#cs{grid-column:1;grid-row:2/span 12;justify-self:center}
+ #cm>*:not(#ct):not(#cs){grid-column:2;width:100%!important;max-width:none!important}
+}
+@media (pointer:fine){#cb i{width:22px;height:22px}#cq circle{r:11px}}
+@media print{body{display:block!important;height:auto!important;overflow:visible!important;background:#fff!important}#wrap{margin:0!important}#pmd{display:none!important}#loading{display:none!important}}
+#loading{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#fff;font-size:16px;font-weight:600;backdrop-filter:blur(3px)}
+#loading.show{display:flex}
+#loading .spin{width:42px;height:42px;border:4px solid rgba(255,255,255,.25);border-top-color:#2fb87a;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="ui">
+<div class="hdr">
+ <div class="hdr-left"><h1>🖨️ আমাইরা টেলিকম</h1></div>
+ <div class="hdr-right"><b>প্রোপ্রাইটর:</b>মোঃ আব্দুল হামিদ<br>01875265463</div>
+</div>
+<div class="tabs">
+ <button id="t1" class="on" onclick="mode('id')">আইডি কার্ড (সামনে-পেছনে)</button>
+ <button id="t2" onclick="mode('pp')">পাসপোর্ট ছবি</button>
+ <button id="t3" onclick="mode('fp')">ফুল পেজ ছবি</button>
+</div>
+
+<div id="idBox" class="box">
+ <b class="sec-title">📸 ছবি আপলোড</b>
+ <div class="row">
+  <div>
+   <label>সামনের পাশের ছবি</label>
+   <label class="upload-zone"><input type="file" accept="image/*" onchange="load(this,'f')"><span class="uz-icon">📤</span><span class="uz-text">ক্লিক করে ছবি আপলোড করুন</span><span class="uz-sub">সামনের পাশ</span></label>
+   <div class="btn-row"><button class="b" onclick="rot('f')">↻ ঘোরান</button><button class="b" onclick="openCrop('f')">✂️ কাটুন</button></div>
+  </div>
+  <div>
+   <label>পেছনের পাশের ছবি</label>
+   <label class="upload-zone"><input type="file" accept="image/*" onchange="load(this,'b')"><span class="uz-icon">📤</span><span class="uz-text">ক্লিক করে ছবি আপলোড করুন</span><span class="uz-sub">পেছনের পাশ</span></label>
+   <div class="btn-row"><button class="b" onclick="rot('b')">↻ ঘোরান</button><button class="b" onclick="openCrop('b')">✂️ কাটুন</button></div>
+  </div>
+ </div>
+ <div class="row" style="margin-top:14px">
+  <div><label>কার্ডের সাইজ</label>
+   <select id="idsz" onchange="render()">
+    <option value="1">আসল সাইজ (৮৫.৬×৫৪ মিমি)</option>
+    <option value="1.25">একটু বড় (১.২৫ গুণ)</option>
+    <option value="1.5">আরও বড় (১.৫ গুণ)</option>
+   </select></div>
+  <div><label>সাজানো</label>
+   <select id="idly" onchange="render()">
+    <option value="v">উপর-নিচে</option>
+    <option value="h">পাশাপাশি</option>
+   </select></div>
+ </div>
+ <label class="chk"><input type="checkbox" id="idbd" checked onchange="render()"> কাটার জন্য চারপাশে চিকন দাগ</label>
+</div>
+
+<div id="fpBox" class="box" style="display:none">
+ <b class="sec-title">📸 ছবি আপলোড</b>
+ <label class="upload-zone"><input type="file" accept="image/*" onchange="load(this,'n')"><span class="uz-icon">📤</span><span class="uz-text">ক্লিক করে ছবি আপলোড করুন</span><span class="uz-sub">ডকুমেন্ট, পোস্টার বা যেকোনো ছবি</span></label>
+ <div class="btn-row"><button class="b" onclick="rot('n')">↻ ঘোরান</button><button class="b" onclick="openCrop('n')">✂️ কাটুন</button></div>
+ <div class="row" style="margin-top:14px">
+  <div><label>ছবি বসানোর ধরন</label><select id="fpf" onchange="render()"><option value="contain">পুরো ছবি দেখান (কাটা পড়বে না)</option><option value="cover">পুরো পাতা ভরে দিন (কিছুটা কেটে)</option></select></div>
+  <div><label>চারপাশে খালি জায়গা</label><select id="fpm" onchange="render()"><option value="0">শূন্য (ফ্রিন্ট মার্জিন থাকলে কেটে যাবে)</option><option value="5" selected>৫ মিমি</option><option value="10">১০ মিমি</option><option value="15">১৫ মিমি</option></select></div>
+ </div>
+ <p class="hint">কাটার সময় "ফ্রি" রাখা আছে। ল্যান্ডস্কেপ ছবি হলে "ঘোরান" চাপুন।</p>
+</div>
+<div id="ppBox" class="box" style="display:none">
+ <b class="sec-title">📸 ছবি আপলোড</b>
+ <label class="upload-zone"><input type="file" accept="image/*" onchange="load(this,'p')"><span class="uz-icon">📤</span><span class="uz-text">ক্লিক করে ছবি আপলোড করুন</span><span class="uz-sub">পাসপোর্ট / স্ট্যাম্প ছবি</span></label>
+ <div class="btn-row"><button class="b" onclick="rot('p')">↻ ঘোরান</button><button class="b" onclick="openCrop('p')">✂️ কাটুন</button></div>
+ <div class="row" style="margin-top:10px">
+  <div><label>ছবির সাইজ</label>
+   <select id="ppsz" onchange="render()">
+    <option value="40x50">পাসপোর্ট ৪০×৫০ মিমি</option>
+    <option value="35x45">পাসপোর্ট ৩৫×৪৫ মিমি</option>
+    <option value="51x51">ভিসা / ২×২ ইঞ্চি (৫১×৫১ মিমি)</option>
+    <option value="45x55">৪৫×৫৫ মিমি</option>
+    <option value="50x70">৫০×৭০ মিমি</option>
+    <option value="35x50">৩৫×৫০ মিমি</option>
+    <option value="30x40">৩০×৪০ মিমি</option>
+    <option value="30x35">স্ট্যাম্প বড় ৩০×৩৫ মিমি</option>
+    <option value="25x30">স্ট্যাম্প ২৫×৩০ মিমি</option>
+    <option value="20x25">স্ট্যাম্প ২০×২৫ মিমি</option>
+    <option value="89x51">ভিজিটিং কার্ড (৮৯×৫১ মিমি)</option>
+    <option value="90x55">ভিজিটিং কার্ড বড় (৯০×৫৫ মিমি)</option>
+    <option value="64x89">পকেট / ওয়ালেট (৬৪×৮৯ মিমি)</option>
+    <option value="60x90">পকেট ৬০×৯০ মিমি</option>
+    <option value="101x152">অ্যালবাম ৪×৬ ইঞ্চি – 4R</option>
+    <option value="127x178">অ্যালবাম ৫×৭ ইঞ্চি – 5R</option>
+    <option value="89x127">অ্যালবাম ৩.৫×৫ ইঞ্চি – 3R</option>
+   </select></div>
+  <div><label>কয়টা কপি</label><input type="number" id="ppn" value="8" min="1" max="40" oninput="if(this.value>40)this.value=40;render()" onblur="this.value=Math.max(1,Math.min(40,parseInt(this.value)||1));render()"></div>
+ </div>
+ <button class="b" style="margin-top:8px" onclick="fillMax()">পুরো পাতা ভরো</button>
+ <label style="margin-top:10px">জুম (মুখ ছোট/বড়) — <b id="ppzVal">১.০০×</b></label>
+ <input type="range" id="ppz" min="1" max="2.5" step="0.05" value="1" oninput="updatePpVals();render()">
+ <label style="margin-top:6px">ছবি উপরে-নিচে সরান — <b id="ppyVal">০%</b></label>
+ <input type="range" id="ppy" min="-50" max="50" step="1" value="0" oninput="updatePpVals();render()">
+ <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bd)">
+ <b>🖼️ ব্যাকগ্রাউন্ড পরিবর্তন</b>
+ <label style="margin-top:8px">নতুন ব্যাকগ্রাউন্ড</label>
+ <div class="bg-swatches" id="bgSwatches">
+  <button type="button" class="bg-sw on" data-v="none" title="আসল রাখুন" aria-label="আসল রাখুন"><span class="bg-orig"></span></button>
+  <button type="button" class="bg-sw" data-v="#ffffff" title="সাদা" style="background:#fff;border-color:#d0d5dd"></button>
+  <button type="button" class="bg-sw" data-v="#8fbfe8" title="আকাশি নীল" style="background:#8fbfe8"></button>
+  <button type="button" class="bg-sw" data-v="#2563eb" title="নীল" style="background:#2563eb"></button>
+  <button type="button" class="bg-sw" data-v="#1e3a8a" title="গাঢ় নীল" style="background:#1e3a8a"></button>
+  <button type="button" class="bg-sw" data-v="#c62828" title="লাল" style="background:#c62828"></button>
+  <button type="button" class="bg-sw" data-v="#d9d9d9" title="হালকা ধূসর" style="background:#d9d9d9"></button>
+  <label class="bg-sw bg-custom" title="নিজের রং" aria-label="নিজের রং"><input type="color" id="bgc" value="#ffffff" oninput="pickCustomBg()"><span>＋</span></label>
+ </div>
+ <input type="hidden" id="bgs" value="none">
+ <div id="bgcw" style="display:none"></div>
+ <div style="margin-top:10px"><button class="b" id="aib" style="width:100%;font-weight:700" onclick="aiBg()" aria-label="AI দিয়ে ব্যাকগ্রাউন্ড মুছুন">🤖 AI দিয়ে ব্যাকগ্রাউন্ড মুছুন (সেরা মান)</button>
+ <div id="aist" class="hint"></div>
+ <div id="aiActs" style="display:none;margin-top:6px;gap:8px" class="row">
+  <button class="b" id="aix" style="flex:1" onclick="aiOff()">AI বাদ দিন</button>
+  <button class="b" id="aidl" style="flex:1.3;font-weight:700;border-color:var(--ac);color:var(--ac)" onclick="saveAiPhoto()">💾 AI ছবি সেভ</button>
+ </div>
+</div>
+ <label style="margin-top:8px">পুরনো ব্যাকগ্রাউন্ড ধরার মাত্রা</label><input type="range" id="bgt" min="10" max="140" value="50" oninput="bgSel()">
+ <p class="hint">ছবির পেছনে সমান রঙের দেয়াল বা পর্দা থাকলে সবচেয়ে ভালো কাজ করে। পুরনো রং রয়ে গেলে মাত্রা বাড়ান; মুখ বা জামার অংশ কেটে গেলে কমান।</p>
+</div>
+<label class="chk"><input type="checkbox" id="ppbd" checked onchange="render()"> কাটার জন্য চিকন দাগ</label>
+</div>
+
+<div class="box" id="papBox">
+ <b>📄 কাগজের সাইজ</b>
+ <div class="row" style="margin-top:8px">
+  <div><label>কাগজ</label><select id="pks" onchange="papSel()">
+   <option value="A4">A4 (২১০×২৯৭ মিমি)</option>
+   <option value="A5">A5 (১৪৮×২১০ মিমি)</option>
+   <option value="A6">A6 (১০৫×১৪৮ মিমি)</option>
+   <option value="4R">৪×৬ ইঞ্চি – 4R (১০১.৬×১৫২.৪ মিমি)</option>
+   <option value="5R">৫×৭ ইঞ্চি – 5R (১২৭×১৭৭.৮ মিমি)</option>
+   <option value="3R">৩.৫×৫ ইঞ্চি – 3R (৮৮.৯×১২৭ মিমি)</option>
+   <option value="cu">নিজের মাপ...</option>
+  </select></div>
+  <div><label>কাগজ কীভাবে দেবেন</label><select id="pos" onchange="papSel()"><option value="p">দাঁড়ানো (লম্বা)</option><option value="l">শোয়ানো (আড়াআড়ি)</option></select></div>
+ </div>
+ <div class="row" id="pcw" style="display:none;margin-top:8px"><div><label>চওড়া (মিমি)</label><input type="number" id="pkw" value="100" min="50" max="420" oninput="papSel()"></div><div><label>লম্বা (মিমি)</label><input type="number" id="pkh" value="150" min="50" max="420" oninput="papSel()"></div></div>
+ <p class="hint" id="pwarn" style="color:#e0613a;font-weight:600"></p>
+ <p class="hint">প্রতিটি ট্যাবের কাগজ আলাদা মনে থাকে (যেমন আইডি কার্ড A6, পাসপোর্ট ছবি 4R)।</p>
+</div>
+
+<div class="box">
+ <b>🎨 রঙ ও উজ্জ্বলতা</b>
+ <div id="adtw" style="margin-top:8px"><label>কোন ছবিতে</label><select id="adt" onchange="syncAdj()"><option value="both">সামনে ও পেছনে দুটোই</option><option value="f">শুধু সামনের পাশ</option><option value="b">শুধু পেছনের পাশ</option></select></div>
+ <div class="row" style="margin-top:8px"><button class="b" style="flex:1" onclick="autoAdj()">✨ অটো ঠিক করুন</button><button class="b" style="flex:1" onclick="resetAdj()">রিসেট</button></div>
+ <label style="margin-top:10px">উজ্জ্বলতা (কালো বেশি হলে বাড়ান)</label><input type="range" id="abr" min="50" max="250" step="1" value="100" oninput="adj('br',this.value)">
+ <label style="margin-top:6px">কনট্রাস্ট (লেখা ফুটে ওঠা)</label><input type="range" id="act" min="50" max="200" step="1" value="100" oninput="adj('ct',this.value)">
+ <label style="margin-top:6px">রঙের গাঢ়ত্ব</label><input type="range" id="asat" min="0" max="200" step="1" value="100" oninput="adj('sat',this.value)">
+ <label class="chk"><input type="checkbox" id="agr" onchange="adj('gr',this.checked?1:0)"> সাদা-কালো প্রিন্ট</label>
+</div>
+<div class="row" style="gap:8px;margin-top:4px">
+ <button class="p" style="flex:1.4" onclick="pAsk()" aria-label="প্রিন্ট করুন">🖨️ প্রিন্ট করুন</button>
+ <button class="b" style="flex:1;font-weight:700;border-color:var(--ac);color:var(--ac)" onclick="saveSheet()" aria-label="কম্পোজড ছবি সেভ করুন">💾 ছবি সেভ</button>
+</div>
+<div class="row" style="gap:8px;margin-top:8px">
+ <button class="b" style="flex:1;font-weight:700;border-color:#e0613a;color:#e0613a" onclick="clearAll()" aria-label="সব মুছুন">🗑️ সব মুছুন / নতুন কাজ</button>
+</div>
+<p class="hint" id="phint"></p>
+<div style="height:10px"></div>
+</div>
+
+<div id="cm" style="display:none;position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--tx);flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px calc(env(safe-area-inset-bottom,0px) + 10px);gap:8px;overflow:auto">
+ <div id="ct" style="font-weight:700;font-size:15px;text-align:center">✂️ বক্সটা টেনে আইডি কার্ডের ওপর বসান, কোণা ধরে ছোট-বড় করুন</div>
+ <div id="cs"><canvas id="cc" style="display:block"></canvas><div id="cb"><i data-h="tl"></i><i data-h="tr"></i><i data-h="bl"></i><i data-h="br"></i></div><canvas id="lp" width="120" height="120" style="position:absolute;top:8px;width:120px;height:120px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none;display:none;z-index:5"></canvas><svg id="cq" style="position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;display:none"><path id="cqm" fill-rule="evenodd" fill="rgba(0,0,0,.5)"/><polygon id="cqp" fill="none" stroke="#fff" stroke-width="2"/><circle id="cqc0" data-q="0" r="17" fill="rgba(47,184,122,.55)" stroke="#fff" stroke-width="3"/><circle id="cqc1" data-q="1" r="17" fill="rgba(47,184,122,.55)" stroke="#fff" stroke-width="3"/><circle id="cqc2" data-q="2" r="17" fill="rgba(47,184,122,.55)" stroke="#fff" stroke-width="3"/><circle id="cqc3" data-q="3" r="17" fill="rgba(47,184,122,.55)" stroke="#fff" stroke-width="3"/></svg></div>
+ <div class="row2">
+  <select id="cl" onchange="cLock()" style="flex:1;min-width:140px"><option value="q">৪ কোণা ধরে কাটুন (বাঁকা ছবি সোজা হবে)</option><option value="1">সাইজ ঠিক রেখে কাটুন</option><option value="0">ফ্রি (যেমন খুশি)</option></select>
+  <button class="b" onclick="C.rot=(C.rot+1)%4;cWork()">↻ ৯০° ঘোরান</button>
+ </div>
+ <div class="row2"><label style="margin:0;white-space:nowrap">সোজা করুন</label><input type="range" id="cang" min="-20" max="20" step="0.5" value="0" oninput="C.ang=+this.value;cWork()" style="flex:1"></div>
+ <label class="chk" style="width:100%;max-width:760px;margin:0"><input type="checkbox" id="cen" checked> ✨ কাটার পর ছবি নিজে থেকে পরিষ্কার ও উজ্জ্বল করুন</label>
+ <div class="row2"><button class="b" style="flex:1" onclick="cClose()">বাতিল</button><button class="b" style="flex:2;background:var(--ac);color:var(--ac2);border:0;font-weight:700" onclick="cApply()">✅ ঠিক আছে</button></div>
+</div>
+<div id="pmd" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px" onclick="if(event.target==this)pClose()">
+ <div style="background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:18px;width:100%;max-width:440px;box-shadow:0 10px 40px rgba(0,0,0,.4)">
+  <div style="font-weight:700;font-size:18px;margin-bottom:10px">🖨️ প্রিন্টের আগে দেখে নিন</div>
+  <div id="pmb" style="line-height:1.7;font-size:15px"></div>
+  <div class="row" style="margin-top:14px;flex-wrap:nowrap"><button class="b" style="flex:1" onclick="pClose()">বাতিল</button><button class="b" id="pmok" style="flex:2;background:var(--ac);color:var(--ac2);border:0;font-weight:700" onclick="pGo()">✅ প্রিন্ট করুন</button></div>
+ </div>
+</div>
+<div id="loading"><div class="spin"></div><div id="loadmsg">প্রসেস হচ্ছে…</div></div>
+<div id="wrap"><div id="sheet"></div></div>
+
+<script>
+var S={f:null,b:null,p:null,n:null},M='id',MM=96/25.4;
+function showLoading(msg){var el=document.getElementById('loading');document.getElementById('loadmsg').textContent=msg||'প্রসেস হচ্ছে…';el.classList.add('show')}
+function hideLoading(){document.getElementById('loading').classList.remove('show')}
+function mode(m){M=m;['t1','t2','t3'].forEach(function(t,j){document.getElementById(t).className=m==['id','pp','fp'][j]?'on':''});document.getElementById('idBox').style.display=m=='id'?'':'none';document.getElementById('ppBox').style.display=m=='pp'?'':'none';document.getElementById('fpBox').style.display=m=='fp'?'':'none';document.getElementById('adtw').style.display=m=='id'?'':'none';syncAdj();syncPap();saveSettings();render()}
+var O={f:null,b:null,p:null,n:null},R={},E={},C=null,drag=null;
+function dA(){return{br:100,ct:100,sat:100,gr:0}}
+var A={f:dA(),b:dA(),p:dA(),n:dA()};
+function filt(k){var a=A[k];return 'brightness('+a.br+'%) contrast('+a.ct+'%) saturate('+a.sat+'%) grayscale('+a.gr+')'}
+function tg(){if(M=='pp')return['p'];if(M=='fp')return['n'];var v=document.getElementById('adt').value;return v=='both'?['f','b']:[v]}
+function syncAdj(){var a=A[tg()[0]];document.getElementById('abr').value=a.br;document.getElementById('act').value=a.ct;document.getElementById('asat').value=a.sat;document.getElementById('agr').checked=!!a.gr}
+function adj(key,v){tg().forEach(function(k){A[k][key]=+v});render()}
+function resetAdj(){tg().forEach(function(k){A[k]=dA()});syncAdj();render()}
+function autoAdj(){var keys=tg().filter(function(k){return!!S[k]});if(!keys.length)return;showLoading('অটো ঠিক করা হচ্ছে…');var left=keys.length;keys.forEach(function(k){var i=new Image();i.onload=function(){var c=document.createElement('canvas');c.width=c.height=48;var x=c.getContext('2d');x.drawImage(i,0,0,48,48);var d=x.getImageData(0,0,48,48).data,s=0;for(var j=0;j<d.length;j+=4)s+=.299*d[j]+.587*d[j+1]+.114*d[j+2];var m=s/2304;A[k].br=Math.round(Math.max(100,Math.min(220,150/Math.max(m,20)*100)));A[k].ct=108;if(--left<=0){syncAdj();hideLoading();render()}};i.src=S[k]})}
+function shrink(src,mx,cb){var i=new Image();i.onload=function(){var s=Math.min(1,mx/Math.max(i.width,i.height));if(s>=1){cb(src);return}var c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.92))};i.src=src}
+function load(inp,k){var f=inp.files[0];if(!f)return;showLoading('ছবি লোড হচ্ছে…');var r=new FileReader();r.onload=function(){shrink(r.result,k=='p'?1400:2600,function(d){O[k]=r.result;S[k]=d;E[k]=null;R[k]=null;hideLoading();saveImages();render();openCrop(k)})};r.onerror=function(){hideLoading()};r.readAsDataURL(f);inp.value=''}
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function openCrop(k){if(!O[k])return;var i=new Image();i.onload=function(){var r=k=='p'?dims()[0]/dims()[1]:k=='n'?210/297:85.6/54,lk=k!='n';C={k:k,img:i,rot:0,ang:0,lock:lk,r:r,mode:k=='n'?'0':'q'};var e=E[k];if(e&&e.mode){C.rot=e.rot;C.ang=e.ang;C.mode=e.mode;C.lock=e.lock;C.sv=e}document.getElementById('cl').value=C.mode=='q'?'q':(C.lock?'1':'0');document.getElementById('cang').value=C.ang;document.getElementById('cm').style.display=window.innerWidth>=900?'grid':'flex';cWork()};i.src=O[k]}
+function cWork(){var i=C.img,sc=Math.min(1,2200/Math.max(i.width,i.height)),w=i.width*sc,h=i.height*sc,a=(C.rot*90+C.ang)*Math.PI/180,cs=Math.abs(Math.cos(a)),sn=Math.abs(Math.sin(a)),cw=Math.round(w*cs+h*sn),ch=Math.round(w*sn+h*cs);
+ var c=document.getElementById('cc');c.width=cw;c.height=ch;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cw,ch);x.translate(cw/2,ch/2);x.rotate(a);x.drawImage(i,-w/2,-h/2,w,h);
+ var st=document.getElementById('cs'),aw=window.innerWidth-(window.innerWidth>=900?400:24),ah=window.innerHeight-(window.innerWidth>=900?110:260),s=Math.min(aw/cw,ah/ch);
+ C.W=cw*s;C.H=ch*s;c.style.width=C.W+'px';c.style.height=C.H+'px';st.style.width=C.W+'px';st.style.height=C.H+'px';initBox()}
+function initBox(){var W=C.W,H=C.H,w,h;qShow();if(C.sv){var sv=C.sv;C.sv=null;if(C.mode=='q'&&sv.q){C.q=sv.q.map(function(a){return[a[0]*W,a[1]*H]});drawQ();return}if(C.mode!='q'&&sv.b){C.b={x:sv.b.x*W,y:sv.b.y*H,w:sv.b.w*W,h:sv.b.h*H};drawBox();return}}if(C.mode=='q'){var m=.08;C.q=[[W*m,H*m],[W*(1-m),H*m],[W*(1-m),H*(1-m)],[W*m,H*(1-m)]];drawQ();return}if(C.lock){w=W*.9;h=w/C.r;if(h>H*.9){h=H*.9;w=h*C.r}}else{w=W*.9;h=H*.9}C.b={x:(W-w)/2,y:(H-h)/2,w:w,h:h};drawBox()}
+function drawBox(){var b=document.getElementById('cb'),B=C.b;b.style.left=B.x+'px';b.style.top=B.y+'px';b.style.width=B.w+'px';b.style.height=B.h+'px'}
+function cLock(){var v=document.getElementById('cl').value;if(v=='q'){C.mode='q'}else{C.mode='b';C.lock=v=='1'}initBox()}
+function qShow(){var q=C.mode=='q';document.getElementById('cq').style.display=q?'block':'none';document.getElementById('cb').style.display=q?'none':'block';document.getElementById('ct').textContent=q?'✂️ ৪টা বিন্দু টেনে ছবির ৪ কোণায় বসান':'✂️ বক্সটা টেনে ছবির ওপর বসান, কোণা ধরে ছোট-বড় করুন'}
+function drawQ(ai){var p=C.q,W=C.W,H=C.H;document.getElementById('cqp').setAttribute('points',p.map(function(a){return a[0]+','+a[1]}).join(' '));document.getElementById('cqm').setAttribute('d','M0,0H'+W+'V'+H+'H0Z M'+p.map(function(a){return a[0]+','+a[1]}).join(' L')+' Z');for(var i=0;i<4;i++){var c=document.getElementById('cqc'+i);c.setAttribute('cx',p[i][0]);c.setAttribute('cy',p[i][1])}
+ if(ai==null||ai<0)return;var lp=document.getElementById('lp'),cc=document.getElementById('cc'),qs=cc.width/W,sz=60*qs,px=p[ai][0]*qs,py=p[ai][1]*qs,x=lp.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,120,120);x.drawImage(cc,px-sz/2,py-sz/2,sz,sz,0,0,120,120);x.strokeStyle='#e22';x.lineWidth=1.5;x.beginPath();x.moveTo(60,0);x.lineTo(60,120);x.moveTo(0,60);x.lineTo(120,60);x.stroke();lp.style.display='block';lp.style.left=p[ai][0]<W/2?'auto':'8px';lp.style.right=p[ai][0]<W/2?'8px':'auto'}
+(function(){var sv=document.getElementById('cq'),qi=-1;
+ sv.addEventListener('pointerdown',function(e){var t=e.target,n=t.getAttribute&&t.getAttribute('data-q');if(n==null||!C)return;e.preventDefault();qi=+n;t.setPointerCapture(e.pointerId);drawQ(qi)});
+ sv.addEventListener('pointermove',function(e){if(qi<0||!C)return;var r=sv.getBoundingClientRect();C.q[qi]=[cl(e.clientX-r.left,0,C.W),cl(e.clientY-r.top,0,C.H)];drawQ(qi)});
+ function up(){qi=-1;document.getElementById('lp').style.display='none'}sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up)})();
+function qApply(){var c=hiCanvas(),k=C.k,qs=c.width/C.W,P=C.q.map(function(a){return[a[0]*qs,a[1]*qs]});
+ function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+ var sg=0,okq=true;for(var z=0;z<4;z++){var A1=P[z],B1=P[(z+1)%4],C1=P[(z+2)%4],cr=(B1[0]-A1[0])*(C1[1]-B1[1])-(B1[1]-A1[1])*(C1[0]-B1[0]);if(Math.abs(cr)<1)okq=false;if(z==0)sg=cr>0;else if((cr>0)!=sg)okq=false}
+ if(!okq){hideLoading();document.getElementById('ct').textContent='⚠️ বিন্দুগুলো ঠিক ক্রমে বসান: উপর-বাঁ, উপর-ডান, নিচ-ডান, নিচ-বাঁ';return}
+ var aw=(dist(P[0],P[1])+dist(P[3],P[2]))/2,ah=(dist(P[0],P[3])+dist(P[1],P[2]))/2,W,H;
+ if(k=='n'){W=aw;H=ah}else{var r=((aw>=ah)==(C.r>=1))?C.r:1/C.r;W=aw;H=aw/r}
+ var sc=Math.min(1,(k=='p'?1000:k=='n'?3600:2000)/Math.max(W,H));W=Math.max(40,Math.round(W*sc));H=Math.max(40,Math.round(H*sc));
+ var SW=c.width,SH=c.height,s=c.getContext('2d').getImageData(0,0,SW,SH).data;
+ var x0=P[0][0],y0=P[0][1],x1=P[1][0],y1=P[1][1],x2=P[2][0],y2=P[2][1],x3=P[3][0],y3=P[3][1];
+ var dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,a,b,d,e,g,h;
+ if(Math.abs(dx3)<1e-9&&Math.abs(dy3)<1e-9){g=0;h=0;a=x1-x0;b=x3-x0;d=y1-y0;e=y3-y0}else{var den=dx1*dy2-dx2*dy1;g=(dx3*dy2-dx2*dy3)/den;h=(dx1*dy3-dx3*dy1)/den;a=x1-x0+g*x1;b=x3-x0+h*x3;d=y1-y0+g*y1;e=y3-y0+h*y3}
+ var o=document.createElement('canvas');o.width=W;o.height=H;var ox=o.getContext('2d'),od=ox.createImageData(W,H),dd=od.data;
+ for(var j=0;j<H;j++){var v=(j+.5)/H;for(var i=0;i<W;i++){var u=(i+.5)/W,w=g*u+h*v+1,X=(a*u+b*v+x0)/w-.5,Y=(d*u+e*v+y0)/w-.5,xi=Math.floor(X),yi=Math.floor(Y),fx=X-xi,fy=Y-yi,p=(j*W+i)*4;
+  if(xi<0||yi<0||xi>=SW-1||yi>=SH-1){dd[p]=dd[p+1]=dd[p+2]=255;dd[p+3]=255;continue}
+  var q0=(yi*SW+xi)*4,q1=q0+4,q2=q0+SW*4,q3=q2+4;
+  for(var ch=0;ch<3;ch++)dd[p+ch]=s[q0+ch]*(1-fx)*(1-fy)+s[q1+ch]*fx*(1-fy)+s[q2+ch]*(1-fx)*fy+s[q3+ch]*fx*fy;dd[p+3]=255}}
+ ox.putImageData(od,0,0);finish(o,k)}
+
+function enhance(o){var W=o.width,H=o.height,cx=o.getContext('2d'),im=cx.getImageData(0,0,W,H),d=im.data,n=W*H,hist=new Array(256).fill(0),i,v,s=0,t=n*.005,lo=0,hi=255;
+ for(i=0;i<d.length;i+=4)hist[Math.round(.299*d[i]+.587*d[i+1]+.114*d[i+2])]++;
+ for(v=0;v<256;v++){s+=hist[v];if(s>t){lo=v;break}}s=0;for(v=255;v>=0;v--){s+=hist[v];if(s>t){hi=v;break}}
+ if(hi-lo>=60){var f=255/(hi-lo);for(i=0;i<d.length;i+=4){d[i]=(d[i]-lo)*f;d[i+1]=(d[i+1]-lo)*f;d[i+2]=(d[i+2]-lo)*f}}
+ var c=new Uint8ClampedArray(d),W4=W*4;
+ for(var y=1;y<H-1;y++)for(var xx=1;xx<W-1;xx++){var p=y*W4+xx*4;for(var ch=0;ch<3;ch++){var q=p+ch;d[q]=2*c[q]-.25*(c[q-4]+c[q+4]+c[q-W4]+c[q+W4])}}
+ cx.putImageData(im,0,0)}
+function cClose(){document.getElementById('cm').style.display='none';C=null}
+function cApply(){if(C.mode=='q'){showLoading('পারস্পেকটিভ ক্রপ হচ্ছে…');qApply();return}showLoading('ক্রপ হচ্ছে…');var c=hiCanvas(),B=C.b,k=C.k,q=c.width/C.W,mx=k=='p'?1000:k=='n'?3600:2000,sc=Math.min(1,mx/Math.max(B.w*q,B.h*q)),w=Math.round(B.w*q*sc),h=Math.round(B.h*q*sc),o=document.createElement('canvas');o.width=w;o.height=h;o.getContext('2d').drawImage(c,B.x*q,B.y*q,B.w*q,B.h*q,0,0,w,h);finish(o,k)}
+(function(){var cb=document.getElementById('cb');
+ cb.addEventListener('pointerdown',function(e){if(!C)return;e.preventDefault();cb.setPointerCapture(e.pointerId);drag={h:e.target.getAttribute('data-h'),sx:e.clientX,sy:e.clientY,o:{x:C.b.x,y:C.b.y,w:C.b.w,h:C.b.h}}});
+ cb.addEventListener('pointermove',function(e){if(!drag||!C)return;var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy,o=drag.o;
+  if(!drag.h){C.b.x=cl(o.x+dx,0,C.W-o.w);C.b.y=cl(o.y+dy,0,C.H-o.h)}
+  else{var hy=drag.h.charAt(0)=='b'?1:0,hx=drag.h.charAt(1)=='r'?1:0,ax=hx?o.x:o.x+o.w,ay=hy?o.y:o.y+o.h,px=(hx?o.x+o.w:o.x)+dx,py=(hy?o.y+o.h:o.y)+dy,w=Math.max(30,hx?px-ax:ax-px),h=Math.max(30,hy?py-ay:ay-py),aW=hx?C.W-ax:ax,aH=hy?C.H-ay:ay;
+   if(C.lock){w=Math.min(Math.max(w,h*C.r),aW,aH*C.r);h=w/C.r}else{w=Math.min(w,aW);h=Math.min(h,aH)}
+   C.b.x=hx?ax:ax-w;C.b.y=hy?ay:ay-h;C.b.w=w;C.b.h=h}
+  drawBox()});
+ cb.addEventListener('pointerup',function(){drag=null});cb.addEventListener('pointercancel',function(){drag=null});
+ window.addEventListener('resize',function(){if(C)cWork()})})();
+function hiCanvas(){var i=C.img,sc=Math.min(1,4200/Math.max(i.width,i.height)),w=i.width*sc,h=i.height*sc,a=(C.rot*90+C.ang)*Math.PI/180,cs=Math.abs(Math.cos(a)),sn=Math.abs(Math.sin(a)),cw=Math.round(w*cs+h*sn),ch=Math.round(w*sn+h*cs),c=document.createElement('canvas');c.width=cw;c.height=ch;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cw,ch);x.translate(cw/2,ch/2);x.rotate(a);x.drawImage(i,-w/2,-h/2,w,h);return c}
+function finish(o,k){showLoading('ছবি প্রস্তুত করা হচ্ছে…');if(document.getElementById('cen').checked)enhance(o);var pv=E[k]?E[k].post||0:0;E[k]={rot:C.rot,ang:C.ang,mode:C.mode,lock:C.lock,post:pv,q:C.mode=='q'?C.q.map(function(a){return[a[0]/C.W,a[1]/C.H]}):null,b:C.mode!='q'&&C.b?{x:C.b.x/C.W,y:C.b.y/C.H,w:C.b.w/C.W,h:C.b.h/C.H}:null};R[k]=o;out(k);cClose();hideLoading();saveImages();render()}
+function out(k){var pv=E[k]?E[k].post||0:0,o=R[k];if(k=='p'&&BG.c){if(BG.ai&&BG.ai.src!==R.p){BG.ai=null;aiMsg('ছবি বদলেছে, নতুন ছবির জন্য আবার AI বাটন চাপুন');document.getElementById('aiActs').style.display='none'}o=BG.ai?aiComp(BG.ai.cut,BG.c):bgApply(o)}var c=o;if(pv){c=document.createElement('canvas');var sw=pv%2==1;c.width=sw?o.height:o.width;c.height=sw?o.width:o.height;var x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(pv*Math.PI/2);x.drawImage(o,-o.width/2,-o.height/2)}S[k]=c.toDataURL('image/jpeg',.95)}
+var BG={c:null,tol:50,ai:null},bgT=null;
+function setBgActive(v){
+ document.getElementById('bgs').value=v;
+ document.querySelectorAll('.bg-sw[data-v]').forEach(function(btn){btn.classList.toggle('on',btn.getAttribute('data-v')===v)});
+ var isCustom=v!=='none'&&v.charAt(0)==='#'&&!document.querySelector('.bg-sw[data-v="'+v+'"]');
+ document.querySelector('.bg-custom').classList.toggle('on',v==='custom'||isCustom);
+}
+function pickCustomBg(){var c=document.getElementById('bgc').value;document.getElementById('bgs').value='custom';setBgActive('custom');bgSel()}
+function bgSel(){var v=document.getElementById('bgs').value;BG.c=v=='none'?null:(v=='custom'?document.getElementById('bgc').value:v);BG.tol=+document.getElementById('bgt').value;setBgActive(v);clearTimeout(bgT);bgT=setTimeout(function(){if(!S.p)return;showLoading('ব্যাকগ্রাউন্ড আপডেট…');base('p',function(){out('p');hideLoading();saveImages();render()})},150);saveSettings()}
+(function(){document.getElementById('bgSwatches').addEventListener('click',function(e){var btn=e.target.closest('.bg-sw[data-v]');if(!btn)return;var v=btn.getAttribute('data-v');document.getElementById('bgs').value=v;setBgActive(v);bgSel()})})();
+
+var AIL=null;
+function aiMsg(t){document.getElementById('aist').textContent=t}
+function aiLoad(){
+  if(AIL)return AIL;
+  var urls=[
+    'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm',
+    'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm',
+    'https://esm.sh/@imgly/background-removal@1.7.0',
+    'https://unpkg.com/@imgly/background-removal@1.7.0?module'
+  ];
+  AIL=urls.reduce(function(p,url){return p.catch(function(){return import(url)})},Promise.reject())
+    .then(function(m){
+      var f=m.removeBackground||(m.default&&m.default.removeBackground)||m.default;
+      if(typeof f!='function')throw new Error('removeBackground not found');
+      return f;
+    });
+  AIL.catch(function(){AIL=null});
+  return AIL;
+}
+function aiComp(cut,hx){var c=document.createElement('canvas');c.width=cut.width;c.height=cut.height;var x=c.getContext('2d');x.fillStyle=hx;x.fillRect(0,0,c.width,c.height);x.drawImage(cut,0,0);return c}
+function aiBg(){
+  if(!S.p||!O.p){aiMsg('আগে ছবি দিন');return}
+  var b=document.getElementById('aib');
+  b.disabled=true;
+  showLoading('AI ব্যাকগ্রাউন্ড মুছে ফেলা হচ্ছে…');
+  aiMsg('⏳ AI লোড হচ্ছে… (প্রথমবার মডেল ডাউনলোড হতে ২০-৬০ সেকেন্ড লাগতে পারে)');
+  base('p',function(){
+    var src=R.p;
+    aiLoad()
+      .then(function(rb){
+        return new Promise(function(res){src.toBlob(res,'image/png')})
+          .then(function(bl){
+            return rb(bl,{
+              progress:function(key,cur,tot){
+                if(tot){
+                  var m=(String(key).indexOf('fetch')==0?'মডেল ডাউনলোড ':'ছবি প্রসেস হচ্ছে ')+Math.round(cur/tot*100)+'%';
+                  aiMsg('⏳ '+m);
+                  showLoading(m);
+                }
+              }
+            });
+          });
+      })
+      .then(function(blob){
+        var u=URL.createObjectURL(blob),i=new Image();
+        i.onload=function(){
+          var c=document.createElement('canvas');
+          c.width=src.width;c.height=src.height;
+          c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+          URL.revokeObjectURL(u);
+          BG.ai={src:src,cut:c};
+          var s=document.getElementById('bgs');
+          if(s.value=='none'){s.value='#ffffff';setBgActive('#ffffff')}
+          bgSel();
+          document.getElementById('aiActs').style.display='flex';
+          b.disabled=false;
+          hideLoading();
+          saveImages();
+          aiMsg('✅ হয়ে গেছে। উপরের তালিকা থেকে রং বদলাতে পারবেন, অথবা AI ছবি সেভ করে রাখুন।');
+        };
+        i.onerror=function(){throw new Error('AI result image load failed')};
+        i.src=u;
+      })
+      .catch(function(err){
+        console.error('AI Background Error:',err);
+        b.disabled=false;
+        hideLoading();
+        var msg='❌ AI চালু হয়নি। ';
+        if(!navigator.onLine){msg+='ইন্টারনেট সংযোগ নেই।';}
+        else{msg+='মডেল ডাউনলোড ব্যর্থ হয়েছে। আবার চেষ্টা করুন বা নিচের স্লাইডার দিয়ে চেষ্টা করুন।';}
+        aiMsg(msg);
+      });
+  });
+}
+function aiOff(){BG.ai=null;document.getElementById('aiActs').style.display='none';aiMsg('');bgSel()}
+function saveAiPhoto(){
+ if(!BG.ai||!BG.ai.cut){alert('আগে AI দিয়ে ব্যাকগ্রাউন্ড মুছুন');return}
+ var cut=BG.ai.cut,pv=(E.p&&E.p.post)||0;
+ if(pv){var c=document.createElement('canvas');var sw=pv%2==1;c.width=sw?cut.height:cut.width;c.height=sw?cut.width:cut.height;var x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(pv*Math.PI/2);x.drawImage(cut,-cut.width/2,-cut.height/2);cut=c}
+ var hx=BG.c||'#ffffff';
+ var composed=aiComp(cut,hx);
+ // Match preview cell: same aspect, zoom, y-shift, color filters
+ var d=dims(),z=+document.getElementById('ppz').value||1,y=+document.getElementById('ppy').value||0;
+ var outW=Math.max(600,Math.round(d[0]*12)),outH=Math.max(750,Math.round(d[1]*12));
+ var out=document.createElement('canvas');out.width=outW;out.height=outH;
+ var ctx=out.getContext('2d');
+ ctx.fillStyle=hx;ctx.fillRect(0,0,outW,outH);
+ var imgW=composed.width,imgH=composed.height;
+ var baseScale=Math.max(outW/imgW,outH/imgH);
+ var s=baseScale*z;
+ var dw=imgW*s,dh=imgH*s;
+ var dx=(outW-dw)/2;
+ var dy=(outH-dh)/2+(y/100)*outH;
+ ctx.filter=filt('p');
+ ctx.drawImage(composed,dx,dy,dw,dh);
+ ctx.filter='none';
+ var a=document.createElement('a');
+ a.download='ai-passport-'+outW+'x'+outH+'-'+Date.now()+'.png';
+ a.href=out.toDataURL('image/png');
+ a.click();
+}
+function bgApply(s){var W=s.width,H=s.height,d=s.getContext('2d').getImageData(0,0,W,H).data,i,x,y,tt=BG.tol*BG.tol,rs=[],gs=[],bs=[];
+ function pk(x,y){var j=(y*W+x)*4;rs.push(d[j]);gs.push(d[j+1]);bs.push(d[j+2])}
+ for(x=0;x<W;x+=2)for(y=0;y<3;y++)pk(x,y);for(y=0;y<H*.6;y+=2)for(x=0;x<3;x++){pk(x,y);pk(W-1-x,y)}
+ function md(a){a.sort(function(p,q){return p-q});return a[a.length>>1]}
+ var R0=md(rs),G0=md(gs),B0=md(bs),m=new Uint8Array(W*H),stk=new Int32Array(W*H),sp=0;
+ function ok(j){var dr=d[j*4]-R0,dg=d[j*4+1]-G0,db=d[j*4+2]-B0;return dr*dr+dg*dg+db*db<=tt}
+ function push(x,y){var j=y*W+x;if(!m[j]&&ok(j)){m[j]=1;stk[sp++]=j}}
+ for(x=0;x<W;x++){push(x,0);push(x,H-1)}for(y=0;y<H;y++){push(0,y);push(W-1,y)}
+ while(sp){i=stk[--sp];x=i%W;y=(i/W)|0;if(x>0)push(x-1,y);if(x<W-1)push(x+1,y);if(y>0)push(x,y-1);if(y<H-1)push(x,y+1)}
+ var a=new Float32Array(W*H);for(i=0;i<a.length;i++)a[i]=m[i];
+ for(var ps=0;ps<2;ps++){var b=new Float32Array(a.length);for(y=0;y<H;y++)for(x=0;x<W;x++){var sm=0,n=0;for(var dy=-1;dy<=1;dy++){var yy=y+dy;if(yy<0||yy>=H)continue;for(var dx=-1;dx<=1;dx++){var xx=x+dx;if(xx<0||xx>=W)continue;sm+=a[yy*W+xx];n++}}b[y*W+x]=sm/n}a=b}
+ var hx=BG.c,br=parseInt(hx.substr(1,2),16),bgc=parseInt(hx.substr(3,2),16),bb=parseInt(hx.substr(5,2),16);
+ var o=document.createElement('canvas');o.width=W;o.height=H;var ox=o.getContext('2d'),im=ox.createImageData(W,H),e=im.data;
+ for(i=0;i<a.length;i++){var al=Math.max(0,Math.min(1,(a[i]-.3)*1.8)),j=i*4;e[j]=d[j]*(1-al)+br*al;e[j+1]=d[j+1]*(1-al)+bgc*al;e[j+2]=d[j+2]*(1-al)+bb*al;e[j+3]=255}
+ ox.putImageData(im,0,0);return o}
+function base(k,cb){if(R[k]){cb();return}var i=new Image();i.onload=function(){var s=Math.min(1,(k=='p'?1400:2600)/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);R[k]=c;cb()};i.src=O[k]}
+function rot(k){if(!S[k])return;showLoading('ঘোরানো হচ্ছে…');base(k,function(){E[k]=E[k]||{};E[k].post=((E[k].post||0)+1)%4;out(k);hideLoading();saveImages();render()})}
+
+var PD={A4:[210,297,'A4'],A5:[148,210,'A5'],A6:[105,148,'A6'],'4R':[101.6,152.4,'৪×৬ ইঞ্চি (4R)'],'5R':[127,177.8,'৫×৭ ইঞ্চি (5R)'],'3R':[88.9,127,'৩.৫×৫ ইঞ্চি (3R)'],cu:[0,0,'নিজের মাপ']};
+function dPp(){return{k:'A4',o:'p',w:100,h:150}}
+var PP={id:dPp(),pp:dPp(),fp:dPp()},PW=210,PH=297,PM=8,pgk='';
+function bn(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'.charAt(d)})}
+function mmf(x){return bn(+(+x).toFixed(1))}
+function papGet(){var p=PP[M],d=PD[p.k],w=d[0],h=d[1],t;if(p.k=='cu'){w=cl(+p.w||100,50,420);h=cl(+p.h||150,50,420)}if((p.o=='l')==(w<h)){t=w;w=h;h=t}return[w,h]}
+function papName(){var p=PP[M],d=papGet();return (p.k=='cu'?'নিজের মাপ':PD[p.k][2])+' — '+mmf(d[0])+'×'+mmf(d[1])+' মিমি'+(p.o=='l'?', শোয়ানো':'')}
+function papSel(){var p=PP[M];p.k=document.getElementById('pks').value;p.o=document.getElementById('pos').value;
+ var wEl=document.getElementById('pkw'),hEl=document.getElementById('pkh');
+ var w=+wEl.value||100,h=+hEl.value||150;
+ if(p.k=='cu'){w=cl(w,50,420);h=cl(h,50,420);if(+wEl.value!==w)wEl.value=w;if(+hEl.value!==h)hEl.value=h;
+  wEl.style.borderColor=(+wEl.value<50||+wEl.value>420)?'#e0613a':'';hEl.style.borderColor=(+hEl.value<50||+hEl.value>420)?'#e0613a':''}
+ p.w=w;p.h=h;document.getElementById('pcw').style.display=p.k=='cu'?'':'none';saveSettings();render()}
+function syncPap(){var p=PP[M];document.getElementById('pks').value=p.k;document.getElementById('pos').value=p.o;document.getElementById('pkw').value=p.w;document.getElementById('pkh').value=p.h;document.getElementById('pcw').style.display=p.k=='cu'?'':'none';document.getElementById('pkw').style.borderColor='';document.getElementById('pkh').style.borderColor=''}
+function setPage(){var k=PW+'x'+PH;if(k==pgk)return;pgk=k;var s=document.getElementById('pgs');if(!s){s=document.createElement('style');s.id='pgs';document.head.appendChild(s)}s.textContent='@page{size:'+PW+'mm '+PH+'mm;margin:0}@media print{#wrap{height:'+PH+'mm!important;width:'+PW+'mm!important}}'}
+function pAsk(){var miss=false,what;
+ if(M=='id'){what='আইডি কার্ড (সামনে-পেছনে)';miss=!S.f&&!S.b}else if(M=='pp'){what='পাসপোর্ট ছবি '+bn(cl(parseInt(document.getElementById('ppn').value)||1,1,40))+' কপি ('+mmf(dims()[0])+'×'+mmf(dims()[1])+' মিমি)';miss=!S.p}else{what='ফুল পেজ ছবি';miss=!S.n}
+ var h='<div>🖨️ <b>কী প্রিন্ট হবে:</b> '+what+'</div>';
+ h+='<div style="margin-top:6px">📄 <b>কাগজ:</b> '+papName()+'</div>';
+ h+='<div style="margin-top:10px;padding:10px;background:var(--bg);border-radius:8px;font-size:13px;line-height:1.6">';
+ h+='<b>প্রিন্ট সেটিংস (জরুরি):</b><br>';
+ h+='• <b>Scale / Scaling = 100%</b> (Default বা Fit নয়)<br>';
+ h+='• <b>Margins = None</b> (বা Minimum)<br>';
+ h+='• Paper size = উপরের কাগজের মাপ<br>';
+ h+='• Chrome / Edge সাধারণত মাপ নিজেই ধরে; Firefox / Safari এ Paper size ম্যানুয়ালি বাছুন<br>';
+ h+='• প্রিন্টারের কাগজ ট্রেতে ঠিক মাপের কাগজ দিন';
+ h+='</div>';
+ var w=document.getElementById('pwarn').textContent;if(w)h+='<div style="color:#e0613a;font-weight:600;margin-top:8px">'+w+'</div>';
+ if(miss)h+='<div style="color:#e0613a;font-weight:600;margin-top:8px">⚠️ এখনও ছবি দেওয়া হয়নি।</div>';
+ document.getElementById('pmb').innerHTML=h;document.getElementById('pmd').style.display='flex';document.getElementById('pmok').focus()}
+function pClose(){document.getElementById('pmd').style.display='none'}
+function pGo(){pClose();setTimeout(function(){window.print()},80)}
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Escape')return;
+ if(document.getElementById('pmd').style.display=='flex'){pClose();return}
+ if(document.getElementById('cm').style.display!=='none'&&document.getElementById('cm').style.display){cClose()}
+});
+
+var H2C=null;
+function loadH2C(){if(H2C)return H2C;H2C=import('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/+esm').then(function(m){return m.default||m}).catch(function(){return import('https://esm.sh/html2canvas@1.4.1').then(function(m){return m.default||m})});return H2C}
+function saveSheet(){
+ var miss=(M=='id'&&!S.f&&!S.b)||(M=='pp'&&!S.p)||(M=='fp'&&!S.n);
+ if(miss){alert('আগে ছবি দিন');return}
+ showLoading('ছবি তৈরি হচ্ছে…');
+ var sh=document.getElementById('sheet');
+ // temporarily remove scale & warning visuals for clean capture
+ var prevTransform=sh.style.transform,prevOutline=sh.style.outline;
+ sh.style.transform='none';sh.classList.remove('warn-border');
+ var badge=sh.querySelector('.overflow-badge');if(badge)badge.style.display='none';
+ var safes=sh.querySelectorAll('.safe');safes.forEach(function(el){el.style.display='none'});
+ var scale=Math.max(2,Math.min(4,300/25.4)); // ~300 DPI
+ loadH2C().then(function(html2canvas){
+  return html2canvas(sh,{
+   scale:scale,
+   useCORS:true,
+   backgroundColor:'#ffffff',
+   logging:false,
+   width:sh.offsetWidth,
+   height:sh.offsetHeight
+  });
+ }).then(function(canvas){
+  var a=document.createElement('a');
+  var name=(M=='id'?'id-card':M=='pp'?'passport-photos':'full-page')+'-'+Date.now()+'.png';
+  a.download=name;a.href=canvas.toDataURL('image/png');a.click();
+  hideLoading();
+ }).catch(function(err){
+  hideLoading();
+  alert('ছবি সেভ করা যায়নি। আবার চেষ্টা করুন।\n'+(err&&err.message?err.message:''));
+ }).finally(function(){
+  sh.style.transform=prevTransform;
+  if(badge)badge.style.display='';
+  safes.forEach(function(el){el.style.display=''});
+  // re-apply warn if needed
+  var w=document.getElementById('pwarn').textContent;if(w)sh.classList.add('warn-border');
+  fit();
+ });
+}
+function dims(){var v=document.getElementById('ppsz').value.split('x');return[+v[0],+v[1]]}
+function bnNum(x){return String(x).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'.charAt(d)})}
+function updatePpVals(){
+  var z=parseFloat(document.getElementById('ppz').value)||1;
+  var y=parseInt(document.getElementById('ppy').value)||0;
+  document.getElementById('ppzVal').textContent=bnNum(z.toFixed(2))+'×';
+  document.getElementById('ppyVal').textContent=(y>0?'+':'')+bnNum(y)+'%';
+}
+function fillMax(){var d=dims(),g=2,m=PM;var c=Math.max(1,Math.floor((PW-2*m+g)/(d[0]+g))),r=Math.max(1,Math.floor((PH-2*m+g)/(d[1]+g)));document.getElementById('ppn').value=Math.min(40,c*r);render()}
+function fit(){var w=document.getElementById('wrap'),sh=document.getElementById('sheet'),s;if(window.innerWidth>=900){s=Math.max(.3,Math.min((window.innerWidth-392-56)/(PW*MM),(window.innerHeight-56)/(PH*MM),1.6))}else{s=Math.min(1,Math.min(window.innerWidth-16,900)/(PW*MM))}sh.style.transform='scale('+s+')';w.style.width=(PW*MM*s)+'px';w.style.height=(PH*MM*s)+'px'}
+function render(){
+ var sh=document.getElementById('sheet'),warn='',dpg=papGet(),PT;PW=dpg[0];PH=dpg[1];PM=PW>=200?8:5;PT=PH>=290?15:8;setPage();sh.style.width=PW+'mm';sh.style.height=PH+'mm';
+ while(sh.firstChild)sh.removeChild(sh.firstChild);
+ if(M=='id'){
+  var k=+document.getElementById('idsz').value,w=85.6*k,ht=54*k,bd=document.getElementById('idbd').checked?'0.2mm solid #000':'none';
+  var v=document.getElementById('idly').value=='v';
+  var one=!v&&(2*w+10<=PW),needH=PT+(one?ht:2*ht+10);if(w>PW||needH>PH)warn='⚠️ আইডি কার্ড এই কাগজে ঢুকছে না। বড় কাগজ বাছুন বা কার্ডের সাইজ ছোট করুন।';
+  var cont=document.createElement('div');
+  cont.style.cssText='display:flex;flex-direction:'+(v?'column':'row')+';gap:10mm;align-items:center;justify-content:flex-start;padding-top:'+PT+'mm;width:100%;'+(v?'':'justify-content:center;flex-wrap:wrap;');
+  function addCard(src,t,kk){
+   if(src){var img=document.createElement('img');img.className='cd';img.src=src;img.alt=t;img.style.cssText='width:'+w+'mm;height:'+ht+'mm;border:'+bd+';filter:'+filt(kk);cont.appendChild(img)}
+   else{var ph=document.createElement('div');ph.className='ph';ph.style.cssText='width:'+w+'mm;height:'+ht+'mm';var sp=document.createElement('span');sp.className='noprint';sp.textContent=t;ph.appendChild(sp);cont.appendChild(ph)}
+  }
+  addCard(S.f,'সামনের পাশ','f');addCard(S.b,'পেছনের পাশ','b');sh.appendChild(cont);
+ }else if(M=='fp'){var mg=+document.getElementById('fpm').value,ft=document.getElementById('fpf').value;
+  if(S.n){var img=document.createElement('img');img.src=S.n;img.alt='ফুল পেজ ছবি';img.style.cssText='position:absolute;left:'+mg+'mm;top:'+mg+'mm;width:'+(PW-2*mg)+'mm;height:'+(PH-2*mg)+'mm;object-fit:'+ft+';filter:'+filt('n');sh.appendChild(img)}
+  else{var ph=document.createElement('div');ph.className='ph';ph.style.cssText='position:absolute;inset:'+mg+'mm';var sp=document.createElement('span');sp.className='noprint';sp.textContent='ছবি দিন';ph.appendChild(sp);sh.appendChild(ph)}
+ }else{
+  var d=dims(),n=cl(parseInt(document.getElementById('ppn').value)||1,1,40),z=document.getElementById('ppz').value,y=document.getElementById('ppy').value;
+  var bd=document.getElementById('ppbd').checked?'0.2mm solid #000':'none';
+  var cc0=Math.floor((PW-2*PM+2)/(d[0]+2)),rr0=Math.floor((PH-2*PM+2)/(d[1]+2));if(cc0<1||rr0<1)warn='⚠️ এই সাইজের ছবি এই কাগজে ধরে না।';else if(n>cc0*rr0)warn='⚠️ এই কাগজে সর্বোচ্চ '+bn(cc0*rr0)+' কপি ধরে, বাকিগুলো কাটা পড়বে।';
+  var cont=document.createElement('div');cont.style.cssText='display:flex;flex-wrap:wrap;gap:2mm;padding:'+PM+'mm;align-content:flex-start';
+  for(var i=0;i<n;i++){
+   if(S.p){var box=document.createElement('div');box.className='pp';box.style.cssText='width:'+d[0]+'mm;height:'+d[1]+'mm;border:'+bd;var img=document.createElement('img');img.src=S.p;img.alt='পাসপোর্ট ছবি';img.style.cssText='transform:translateY('+y+'%) scale('+z+');filter:'+filt('p');box.appendChild(img);if(i===0){var safe=document.createElement('div');safe.className='safe noprint';box.appendChild(safe)}cont.appendChild(box)}
+   else{var ph=document.createElement('div');ph.className='ph';ph.style.cssText='width:'+d[0]+'mm;height:'+d[1]+'mm';var sp=document.createElement('span');sp.className='noprint';sp.textContent='ছবি';ph.appendChild(sp);cont.appendChild(ph)}
+  }
+  sh.appendChild(cont);
+ }
+ // visual warning on sheet
+ if(warn){sh.classList.add('warn-border');var badge=document.createElement('div');badge.className='overflow-badge noprint';badge.textContent=warn.replace(/^⚠️\s*/,'');sh.appendChild(badge)}
+ else{sh.classList.remove('warn-border')}
+ document.getElementById('pwarn').textContent=warn;document.getElementById('phint').textContent='কাগজ: '+papName()+' · প্রিন্টে Scale 100% + Margins None দিন · প্রিভিউ দেখানো আছে';fit();
+}
+window.addEventListener('resize',fit);
+
+var LS_KEY='printFormSettings_v7';
+var IDB_NAME='printFormImages_v7',IDB_STORE='imgs';
+function idbReq(){return new Promise(function(res,rej){var r=indexedDB.open(IDB_NAME,1);r.onupgradeneeded=function(){var db=r.result;if(!db.objectStoreNames.contains(IDB_STORE))db.createObjectStore(IDB_STORE)};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function saveImages(){
+ try{
+  var payload={O:O,S:S,E:E,A:A,ts:Date.now()};
+  idbReq().then(function(db){var tx=db.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).put(payload,'main');}).catch(function(){})
+ }catch(e){}
+}
+function loadImages(){
+ return idbReq().then(function(db){
+  return new Promise(function(res){
+   var tx=db.transaction(IDB_STORE,'readonly');
+   var q=tx.objectStore(IDB_STORE).get('main');
+   q.onsuccess=function(){res(q.result||null)};
+   q.onerror=function(){res(null)};
+  });
+ }).catch(function(){return null});
+}
+function clearAll(){
+ if(!confirm('সব ছবি ও কাজ মুছে ফেলবেন?\n\nএটা পূর্বাবস্থায় ফিরে আসবে না। নতুন গ্রাহকের জন্য খালি শুরু হবে।'))return;
+ showLoading('সব মুছে ফেলা হচ্ছে…');
+ // মেমোরি ক্লিয়ার
+ S={f:null,b:null,p:null,n:null};
+ O={f:null,b:null,p:null,n:null};
+ R={};E={};
+ A={f:dA(),b:dA(),p:dA(),n:dA()};
+ BG={c:null,tol:50,ai:null};
+ C=null;
+ // UI রিসেট
+ document.getElementById('bgs').value='none';
+ setBgActive('none');
+ document.getElementById('bgc').value='#ffffff';
+ document.getElementById('bgt').value=50;
+ document.getElementById('ppz').value=1;
+ document.getElementById('ppy').value=0;
+ updatePpVals();
+ document.getElementById('abr').value=100;
+ document.getElementById('act').value=100;
+ document.getElementById('asat').value=100;
+ document.getElementById('agr').checked=false;
+ document.getElementById('aiActs').style.display='none';
+ aiMsg('');
+ // IndexedDB থেকে মুছে ফেলা
+ idbReq().then(function(db){
+  var tx=db.transaction(IDB_STORE,'readwrite');
+  tx.objectStore(IDB_STORE).delete('main');
+  return new Promise(function(res){tx.oncomplete=res;tx.onerror=res});
+ }).catch(function(){}).finally(function(){
+  hideLoading();
+  render();
+  alert('সব মুছে ফেলা হয়েছে। নতুন কাজ শুরু করতে পারেন।');
+ });
+}
+function saveSettings(){
+ try{
+  var data={
+   M:M,
+   PP:PP,
+   idsz:document.getElementById('idsz').value,
+   idly:document.getElementById('idly').value,
+   idbd:document.getElementById('idbd').checked,
+   ppsz:document.getElementById('ppsz').value,
+   ppn:document.getElementById('ppn').value,
+   ppz:document.getElementById('ppz').value,
+   ppy:document.getElementById('ppy').value,
+   ppbd:document.getElementById('ppbd').checked,
+   fpf:document.getElementById('fpf').value,
+   fpm:document.getElementById('fpm').value,
+   bgs:document.getElementById('bgs').value,
+   bgc:document.getElementById('bgc').value,
+   bgt:document.getElementById('bgt').value
+  };
+  localStorage.setItem(LS_KEY,JSON.stringify(data));
+ }catch(e){}
+}
+function loadSettings(){
+ try{
+  var raw=localStorage.getItem(LS_KEY);if(!raw)return;
+  var d=JSON.parse(raw);if(!d)return;
+  if(d.PP){['id','pp','fp'].forEach(function(k){if(d.PP[k])PP[k]=d.PP[k]})}
+  if(d.idsz)document.getElementById('idsz').value=d.idsz;
+  if(d.idly)document.getElementById('idly').value=d.idly;
+  if(typeof d.idbd==='boolean')document.getElementById('idbd').checked=d.idbd;
+  if(d.ppsz)document.getElementById('ppsz').value=d.ppsz;
+  if(d.ppn)document.getElementById('ppn').value=d.ppn;
+  if(d.ppz)document.getElementById('ppz').value=d.ppz;
+  if(d.ppy)document.getElementById('ppy').value=d.ppy;
+  if(typeof d.ppbd==='boolean')document.getElementById('ppbd').checked=d.ppbd;
+  if(d.fpf)document.getElementById('fpf').value=d.fpf;
+  if(d.fpm)document.getElementById('fpm').value=d.fpm;
+  if(d.bgc)document.getElementById('bgc').value=d.bgc;
+  if(d.bgt)document.getElementById('bgt').value=d.bgt;
+  if(d.bgs){document.getElementById('bgs').value=d.bgs;setBgActive(d.bgs)}
+  if(d.M&&['id','pp','fp'].indexOf(d.M)>=0){M=d.M}
+  var bv=document.getElementById('bgs').value;
+  BG.c=bv=='none'?null:(bv=='custom'?document.getElementById('bgc').value:bv);
+  BG.tol=+document.getElementById('bgt').value||50;
+  updatePpVals();
+ }catch(e){}
+}
+function bindSave(){
+ ['idsz','idly','idbd','ppsz','ppn','ppz','ppy','ppbd','fpf','fpm','bgs','bgc','bgt'].forEach(function(id){
+  var el=document.getElementById(id);if(!el)return;
+  el.addEventListener('change',saveSettings);
+  if(el.type==='range'||el.type==='number')el.addEventListener('input',function(){clearTimeout(el._sv);el._sv=setTimeout(saveSettings,300)});
+ });
+}
+loadSettings();
+bindSave();
+showLoading('আগের ছবি লোড হচ্ছে…');
+loadImages().then(function(data){
+ if(data){
+  if(data.O)O=data.O;
+  if(data.S)S=data.S;
+  if(data.E)E=data.E;
+  if(data.A)A=data.A;
+ }
+ hideLoading();
+ mode(M);
+ updatePpVals();
+}).catch(function(){hideLoading();mode(M);updatePpVals()});
+</script>
+</body>
+</html>
