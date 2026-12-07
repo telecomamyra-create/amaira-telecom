@@ -106,6 +106,11 @@ h1::after{content:"ছবি কেটে, ঠিক করে সরাসর�
 #loading.show{display:flex}
 #loading .spin{width:42px;height:42px;border:4px solid rgba(255,255,255,.25);border-top-color:#2fb87a;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+#toast{display:none;position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);max-width:520px;margin:0 auto;z-index:120;background:#1a1d21;color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.6;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#toast.show{display:block}
+#toast.err{background:#b3321a}
+@media print{#toast{display:none!important}}
+.privacy{margin-top:8px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--soft)}
 </style>
 </head>
 <body>
@@ -255,6 +260,12 @@ h1::after{content:"ছবি কেটে, ঠিক করে সরাসর�
 <div class="row" style="gap:8px;margin-top:8px">
  <button class="b" style="flex:1;font-weight:700;border-color:#e0613a;color:#e0613a" onclick="clearAll()" aria-label="সব মুছুন">🗑️ সব মুছুন / নতুন কাজ</button>
 </div>
+<div class="privacy">
+ <b style="font-size:13px">🔒 গ্রাহকের ছবির নিরাপত্তা</b>
+ <label class="chk" style="margin-top:8px"><input type="checkbox" id="keepImg" checked onchange="keepToggle()"> ছবি এই ডিভাইসে সংরক্ষণ করুন (২ ঘণ্টা পর নিজে মুছে যাবে)</label>
+ <label class="chk"><input type="checkbox" id="wipePrint" onchange="wipeToggle()"> প্রিন্ট ডায়ালগ বন্ধ হলে সব ছবি নিজে মুছুন (প্রিন্ট বা বাতিল, যেটাই হোক)</label>
+ <p class="hint">সংরক্ষণ বন্ধ করলে রিলোড দিলে কাজ হারাবে, কিন্তু পরের জন আগের গ্রাহকের ছবি দেখতে পাবে না।</p>
+</div>
 <p class="hint" id="phint"></p>
 <div style="height:10px"></div>
 </div>
@@ -274,10 +285,12 @@ h1::after{content:"ছবি কেটে, ঠিক করে সরাসর�
  <div style="background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:18px;width:100%;max-width:440px;box-shadow:0 10px 40px rgba(0,0,0,.4)">
   <div style="font-weight:700;font-size:18px;margin-bottom:10px">🖨️ প্রিন্টের আগে দেখে নিন</div>
   <div id="pmb" style="line-height:1.7;font-size:15px"></div>
+  <button class="b" style="width:100%;margin-top:10px" onclick="testScale()">📏 টেস্ট স্কেল প্রিন্ট করুন (১০ সেমি মাপ মিলিয়ে নিতে)</button>
   <div class="row" style="margin-top:14px;flex-wrap:nowrap"><button class="b" style="flex:1" onclick="pClose()">বাতিল</button><button class="b" id="pmok" style="flex:2;background:var(--ac);color:var(--ac2);border:0;font-weight:700" onclick="pGo()">✅ প্রিন্ট করুন</button></div>
  </div>
 </div>
 <div id="loading"><div class="spin"></div><div id="loadmsg">প্রসেস হচ্ছে…</div></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="wrap"><div id="sheet"></div></div>
 
 <script>
@@ -439,7 +452,7 @@ function aiBg(){
 }
 function aiOff(){BG.ai=null;document.getElementById('aiActs').style.display='none';aiMsg('');bgSel()}
 function saveAiPhoto(){
- if(!BG.ai||!BG.ai.cut){alert('আগে AI দিয়ে ব্যাকগ্রাউন্ড মুছুন');return}
+ if(!BG.ai||!BG.ai.cut){toast('আগে AI দিয়ে ব্যাকগ্রাউন্ড মুছুন');return}
  var cut=BG.ai.cut,pv=(E.p&&E.p.post)||0;
  if(pv){var c=document.createElement('canvas');var sw=pv%2==1;c.width=sw?cut.height:cut.width;c.height=sw?cut.width:cut.height;var x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(pv*Math.PI/2);x.drawImage(cut,-cut.width/2,-cut.height/2);cut=c}
  var hx=BG.c||'#ffffff';
@@ -524,7 +537,7 @@ var H2C=null;
 function loadH2C(){if(H2C)return H2C;H2C=import('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/+esm').then(function(m){return m.default||m}).catch(function(){return import('https://esm.sh/html2canvas@1.4.1').then(function(m){return m.default||m})});return H2C}
 function saveSheet(){
  var miss=(M=='id'&&!S.f&&!S.b)||(M=='pp'&&!S.p)||(M=='fp'&&!S.n);
- if(miss){alert('আগে ছবি দিন');return}
+ if(miss){toast('আগে ছবি দিন');return}
  showLoading('ছবি তৈরি হচ্ছে…');
  var sh=document.getElementById('sheet');
  // temporarily remove scale & warning visuals for clean capture
@@ -532,7 +545,7 @@ function saveSheet(){
  sh.style.transform='none';sh.classList.remove('warn-border');
  var badge=sh.querySelector('.overflow-badge');if(badge)badge.style.display='none';
  var safes=sh.querySelectorAll('.safe');safes.forEach(function(el){el.style.display='none'});
- var scale=Math.max(2,Math.min(4,300/25.4)); // ~300 DPI
+ var scale=300/96; // ঠিক ৩০০ DPI (CSS px = ১/৯৬ ইঞ্চি), আগের স্কেল ৪ ছিল ≈৩৮৪ DPI যা ফোনে বেশি মেমরি নিত
  loadH2C().then(function(html2canvas){
   return html2canvas(sh,{
    scale:scale,
@@ -549,7 +562,7 @@ function saveSheet(){
   hideLoading();
  }).catch(function(err){
   hideLoading();
-  alert('ছবি সেভ করা যায়নি। আবার চেষ্টা করুন।\n'+(err&&err.message?err.message:''));
+  toast('ছবি সেভ করা যায়নি। ইন্টারনেট আছে কিনা দেখে আবার চেষ্টা করুন।'+(err&&err.message?' ('+err.message+')':''),true);
  }).finally(function(){
   sh.style.transform=prevTransform;
   if(badge)badge.style.display='';
@@ -607,11 +620,41 @@ window.addEventListener('resize',fit);
 var LS_KEY='printFormSettings_v7';
 var IDB_NAME='printFormImages_v7',IDB_STORE='imgs';
 function idbReq(){return new Promise(function(res,rej){var r=indexedDB.open(IDB_NAME,1);r.onupgradeneeded=function(){var db=r.result;if(!db.objectStoreNames.contains(IDB_STORE))db.createObjectStore(IDB_STORE)};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+var KEEP_MS=2*60*60*1000;
+var PV_KEY='printFormPrivacy_v1';
+var PV={keep:true,wipe:false};
+var saveWarned=false;
+function saveFail(){if(saveWarned)return;saveWarned=true;toast('⚠️ ছবি এই ডিভাইসে সংরক্ষণ করা যাচ্ছে না। রিলোড দিলে কাজ হারাবে, তাই এখনই প্রিন্ট বা সেভ করে নিন।',true)}
+function toastT(){return document.getElementById('toast')}
+var toastTm=0;
+function toast(msg,err){var t=toastT();t.textContent=msg;t.className='show'+(err?' err':'');clearTimeout(toastTm);toastTm=setTimeout(function(){t.className=''},err?7000:3500)}
+function pvSave(){try{localStorage.setItem(PV_KEY,JSON.stringify(PV))}catch(e){}}
+function pvLoad(){try{var d=JSON.parse(localStorage.getItem(PV_KEY)||'null');if(d){PV.keep=d.keep!==false;PV.wipe=!!d.wipe}}catch(e){}document.getElementById('keepImg').checked=PV.keep;document.getElementById('wipePrint').checked=PV.wipe}
+function deleteStored(){return idbReq().then(function(db){var tx=db.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).delete('main');return new Promise(function(res){tx.oncomplete=res;tx.onerror=res;tx.onabort=res})}).catch(function(){})}
+function keepToggle(){PV.keep=document.getElementById('keepImg').checked;pvSave();if(PV.keep){saveImages();toast('ছবি এই ডিভাইসে ২ ঘণ্টা সংরক্ষিত থাকবে')}else{deleteStored();toast('এই ডিভাইস থেকে সংরক্ষিত ছবি মুছে ফেলা হয়েছে')}}
+function wipeToggle(){PV.wipe=document.getElementById('wipePrint').checked;pvSave()}
+var testing=false;
+window.addEventListener('afterprint',function(){if(testing)return;if(PV.wipe&&(S.f||S.b||S.p||S.n)){clearAll(true);toast('প্রিন্ট ডায়ালগ বন্ধ হয়েছে, সব ছবি মুছে ফেলা হয়েছে')}});
+function testScale(){
+ testing=true;setTimeout(function(){testing=false},65000);
+ var f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
+ var d=f.contentWindow.document,ticks='';
+ for(var i=0;i<=10;i++){ticks+='<div style="position:absolute;left:'+(i*10)+'mm;top:0;width:0;height:'+(i%5==0?'8':'5')+'mm;border-left:0.3mm solid #000"></div><div style="position:absolute;left:'+(i*10-3)+'mm;top:9mm;width:6mm;text-align:center;font-size:9pt">'+i+'</div>'}
+ d.open();
+ d.write('<!doctype html><html><head><meta charset="utf-8"><title>টেস্ট স্কেল</title><style>@page{size:'+PW+'mm '+PH+'mm;margin:0}html,body{margin:0}body{font-family:sans-serif;padding:15mm}</style></head><body>'
+  +'<div style="font-size:12pt;margin-bottom:8mm">টেস্ট স্কেল: নিচের দাগ রুলার দিয়ে মাপুন। ঠিক ১০ সেমি (১০০ মিমি) হলে প্রিন্ট ঠিক আছে।</div>'
+  +'<div style="position:relative;width:100mm;height:20mm;margin:0 0 10mm 0"><div style="position:absolute;left:0;top:0;width:100mm;border-top:0.3mm solid #000"></div>'+ticks+'</div>'
+  +'<div style="width:50mm;height:50mm;border:0.3mm solid #000;display:flex;align-items:center;justify-content:center;font-size:10pt">৫০×৫০ মিমি</div>'
+  +'<div style="font-size:10pt;margin-top:8mm">১০ সেমি না হলে প্রিন্ট ডায়ালগে Scale = 100% এবং Margins = None দিন।</div></body></html>');
+ d.close();
+ setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('টেস্ট স্কেল প্রিন্ট করা যায়নি',true)}setTimeout(function(){f.remove()},60000)},300);
+}
 function saveImages(){
+ if(!PV.keep)return;
  try{
   var payload={O:O,S:S,E:E,A:A,ts:Date.now()};
-  idbReq().then(function(db){var tx=db.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).put(payload,'main');}).catch(function(){})
- }catch(e){}
+  idbReq().then(function(db){var tx=db.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).put(payload,'main');tx.onerror=tx.onabort=saveFail;}).catch(saveFail)
+ }catch(e){saveFail()}
 }
 function loadImages(){
  return idbReq().then(function(db){
@@ -623,8 +666,8 @@ function loadImages(){
   });
  }).catch(function(){return null});
 }
-function clearAll(){
- if(!confirm('সব ছবি ও কাজ মুছে ফেলবেন?\n\nএটা পূর্বাবস্থায় ফিরে আসবে না। নতুন গ্রাহকের জন্য খালি শুরু হবে।'))return;
+function clearAll(silent){
+ if(!silent&&!confirm('সব ছবি ও কাজ মুছে ফেলবেন?\n\nএটা পূর্বাবস্থায় ফিরে আসবে না। নতুন গ্রাহকের জন্য খালি শুরু হবে।'))return;
  showLoading('সব মুছে ফেলা হচ্ছে…');
  // মেমোরি ক্লিয়ার
  S={f:null,b:null,p:null,n:null};
@@ -655,7 +698,7 @@ function clearAll(){
  }).catch(function(){}).finally(function(){
   hideLoading();
   render();
-  alert('সব মুছে ফেলা হয়েছে। নতুন কাজ শুরু করতে পারেন।');
+  if(!silent)toast('সব মুছে ফেলা হয়েছে। নতুন কাজ শুরু করতে পারেন।');
  });
 }
 function saveSettings(){
@@ -712,10 +755,13 @@ function bindSave(){
   if(el.type==='range'||el.type==='number')el.addEventListener('input',function(){clearTimeout(el._sv);el._sv=setTimeout(saveSettings,300)});
  });
 }
+pvLoad();
 loadSettings();
 bindSave();
 showLoading('আগের ছবি লোড হচ্ছে…');
 loadImages().then(function(data){
+ // সংরক্ষণ বন্ধ থাকলে বা ২ ঘণ্টার বেশি পুরোনো হলে আগের গ্রাহকের ছবি মুছে ফেলা হয়
+ if(data&&(!PV.keep||!data.ts||Date.now()-data.ts>KEEP_MS)){deleteStored();data=null}
  if(data){
   if(data.O)O=data.O;
   if(data.S)S=data.S;
