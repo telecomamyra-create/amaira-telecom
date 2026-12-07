@@ -110,8 +110,13 @@ h1::after{content:"ছবি কেটে, ঠিক করে সরাসর�
 #toast.show{display:block}
 #toast.err{background:#b3321a}
 @media print{#toast{display:none!important}}
-.credit{margin-top:10px;padding-top:10px;border-top:1px solid var(--bd);text-align:center;font-size:13px;line-height:1.6;color:var(--mu);display:flex;flex-direction:column;align-items:center}
-.credit b{color:var(--tx);font-size:14px}
+.credit{margin:16px 0 4px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.credit .cl{width:100%;max-width:300px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--mu);letter-spacing:.08em}
+.credit .cl::before,.credit .cl::after{content:"";flex:1;height:1px;background:var(--bd2)}
+.credit .cn{margin-top:8px;font-size:21px;line-height:1.3;font-weight:700;color:var(--ac)}
+.credit .cp{margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;background:var(--soft);border:1px solid var(--bd);font-size:13px;font-weight:600;color:var(--tx);text-decoration:none;letter-spacing:.05em}
+.credit .cp:hover{border-color:var(--ac)}
+@media print{.credit{display:none!important}}
 .privacy{margin-top:8px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--soft)}
 </style>
 </head>
@@ -269,7 +274,7 @@ h1::after{content:"ছবি কেটে, ঠিক করে সরাসর�
  <p class="hint">সংরক্ষণ বন্ধ করলে রিলোড দিলে কাজ হারাবে, কিন্তু পরের জন আগের গ্রাহকের ছবি দেখতে পাবে না।</p>
 </div>
 <p class="hint" id="phint"></p>
-<div class="credit"><span>ডিজাইন ও নকশা</span><b>শাহেদুল আলম</b><span>01846201292</span></div>
+<div class="credit"><div class="cl">ডিজাইন ও নকশা</div><div class="cn">শাহেদুল আলম</div><a class="cp" href="tel:01846201292" aria-label="শাহেদুল আলমকে ফোন করুন">📞 01846201292</a></div>
 <div style="height:10px"></div>
 </div>
 
