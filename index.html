@@ -612,7 +612,7 @@ function render(){
   var d=dims(),n=cl(parseInt(document.getElementById('ppn').value)||1,1,40),z=document.getElementById('ppz').value,y=document.getElementById('ppy').value;
   var bd=document.getElementById('ppbd').checked?'0.2mm solid #000':'none';
   var cc0=Math.floor((PW-2*PM+2)/(d[0]+2)),rr0=Math.floor((PH-2*PM+2)/(d[1]+2));if(cc0<1||rr0<1)warn='⚠️ এই সাইজের ছবি এই কাগজে ধরে না।';else if(n>cc0*rr0)warn='⚠️ এই কাগজে সর্বোচ্চ '+bn(cc0*rr0)+' কপি ধরে, বাকিগুলো কাটা পড়বে।';
-  var cont=document.createElement('div');cont.style.cssText='display:flex;flex-wrap:wrap;gap:2mm;padding:'+PM+'mm;align-content:flex-start';
+  var cont=document.createElement('div');cont.style.cssText='display:flex;flex-wrap:wrap;gap:5mm;padding:'+PM+'mm;align-content:flex-start';
   for(var i=0;i<n;i++){
    if(S.p){var box=document.createElement('div');box.className='pp';box.style.cssText='width:'+d[0]+'mm;height:'+d[1]+'mm;border:'+bd;var img=document.createElement('img');img.src=S.p;img.alt='পাসপোর্ট ছবি';img.style.cssText='transform:translateY('+y+'%) scale('+z+');filter:'+filt('p');box.appendChild(img);if(i===0){var safe=document.createElement('div');safe.className='safe noprint';box.appendChild(safe)}cont.appendChild(box)}
    else{var ph=document.createElement('div');ph.className='ph';ph.style.cssText='width:'+d[0]+'mm;height:'+d[1]+'mm';var sp=document.createElement('span');sp.className='noprint';sp.textContent='ছবি';ph.appendChild(sp);cont.appendChild(ph)}
